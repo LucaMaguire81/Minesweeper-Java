@@ -1,0 +1,10 @@
+# Normalise line endings
+* text=auto eol=lf
+
+# Windows scripts keep CRLF
+*.bat text eol=crlf
+gradlew.bat text eol=crlf
+
+# Gradle wrapper jar is binary
+gradle/wrapper/gradle-wrapper.jar binary
+*.jar binary

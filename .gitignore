@@ -1,0 +1,16 @@
+# Gradle build output
+.gradle/
+build/
+
+# IDE and editor files
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+out/
+
+# Compiled classes (safety net; the build directory already covers these)
+*.class
+
+# macOS
+.DS_Store
