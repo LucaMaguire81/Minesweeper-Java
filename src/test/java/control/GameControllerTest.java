@@ -3,6 +3,7 @@ package control;
 import com.googlecode.lanterna.screen.Screen;
 import model.GameState;
 import model.Board;
+import model.Casa;
 import model.Mina;
 import model.CasaNormal;
 import org.junit.jupiter.api.BeforeEach;
@@ -88,12 +89,31 @@ public class GameControllerTest {
 
         gameState.dig(5, 5);
 
-        gameState.toggleFlag(0, 0);
+        // The first dig can flood-fill an arbitrary region, so pick a cell that is
+        // guaranteed to still be closed instead of hardcoding a coordinate.
+        Casa target = findClosedCell(gameState);
+        assertNotNull(target, "There should be at least one closed cell after the first move");
 
-        assertTrue(gameState.getBoard().getCasa(0, 0).isFlag(),
-                "Cell (0,0) should be flagged after toggle");
+        gameState.toggleFlag(target.getX(), target.getY());
+
+        assertTrue(target.isFlag(), "The selected cell should be flagged after toggle");
         assertEquals(14, gameState.getFlagsLeft(),
                 "Flags left should decrease after placing a flag");
+    }
+
+    /**
+     * Returns any cell that is still closed (not dug and not flagged), or null.
+     */
+    private Casa findClosedCell(GameState gameState) {
+        for (int x = 0; x < 10; x++) {
+            for (int y = 0; y < 10; y++) {
+                Casa casa = gameState.getBoard().getCasa(x, y);
+                if (!casa.isDig() && !casa.isFlag()) {
+                    return casa;
+                }
+            }
+        }
+        return null;
     }
 
 
@@ -104,13 +124,14 @@ public class GameControllerTest {
 
         gameState.dig(5, 5);
 
-        gameState.toggleFlag(0, 0);
-        assertTrue(gameState.getBoard().getCasa(0, 0).isFlag(),
-                "Flag should be set after first toggle");
+        Casa target = findClosedCell(gameState);
+        assertNotNull(target, "There should be at least one closed cell after the first move");
 
-        gameState.toggleFlag(0, 0);
-        assertFalse(gameState.getBoard().getCasa(0, 0).isFlag(),
-                "Flag should be removed after second toggle");
+        gameState.toggleFlag(target.getX(), target.getY());
+        assertTrue(target.isFlag(), "Flag should be set after first toggle");
+
+        gameState.toggleFlag(target.getX(), target.getY());
+        assertFalse(target.isFlag(), "Flag should be removed after second toggle");
         assertEquals(15, gameState.getFlagsLeft(),
                 "Flags left should return to 15 after removing flag");
     }
@@ -145,9 +166,12 @@ public class GameControllerTest {
                     gameState.dig(x, y);
                     assertTrue(gameState.isGameOver(), "Game should be over");
 
-                    gameState.dig(1, 1);
-                    assertFalse(gameState.getBoard().getCasa(1, 1).isDig(),
-                            "Should not be able to dig after game over");
+                    Casa target = findClosedCell(gameState);
+                    if (target != null) {
+                        gameState.dig(target.getX(), target.getY());
+                        assertFalse(target.isDig(),
+                                "Should not be able to dig after game over");
+                    }
                     return;
                 }
             }
