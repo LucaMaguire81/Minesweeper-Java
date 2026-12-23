@@ -46,7 +46,7 @@ public class CasaNormalTest {
 
     @Test
     public void testSetNumMinasMaxValue() {
-        casa.setNumMinas(8); // máximo possível no Minesweeper é 8
+        casa.setNumMinas(8); // 8 is the maximum possible in Minesweeper
         assertEquals(8, casa.getNumMinas());
     }
 

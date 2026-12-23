@@ -189,7 +189,7 @@ public class GameStateTest {
 
     @Test
     public void testToggleFlagAddsFlagToCell() {
-        gameState.dig(5, 5); // primeira jogada
+        gameState.dig(5, 5); // first move
         Casa casa = gameState.getBoard().getCasa(0, 0);
         if (!casa.isDig()) {
             gameState.toggleFlag(0, 0);

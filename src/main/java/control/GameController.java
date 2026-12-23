@@ -22,7 +22,7 @@ public class GameController {
         this.gameView = new GameView(screen);
     }
 
-    // Test constructor - ADD THIS
+    // Test constructor: inject a pre-built state and view
     public GameController(Screen screen, GameState gameState, GameView gameView) {
         this.screen = screen;
         this.gameState = gameState;
@@ -67,7 +67,8 @@ public class GameController {
         gameView.draw(gameState.getBoard(), cursorX, cursorY, gameState.getFlagsLeft(), gameState.getTotalMines());
         gameView.drawEnd(gameState.isGameWin());
 
-        screen.readInput();   // wait for any key
-        screen.stopScreen();  // stop exactly once
+        // Wait for a key so the final board stays visible. The screen lifecycle
+        // is owned by GameTerminal.
+        screen.readInput();
     }
 }

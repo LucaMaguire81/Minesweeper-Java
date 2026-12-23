@@ -9,14 +9,14 @@ import static org.junit.jupiter.api.Assertions.*;
 public class GameTerminalTest {
 
     /**
-     * Interface mínima para simular input do utilizador
+     * Minimal interface to simulate user input
      */
     interface ScreenInput {
         KeyStroke readInput() throws Exception;
     }
 
     /**
-     * Stub para fornecer inputs pré-determinados
+     * Stub that provides predetermined inputs
      */
     static class ScreenStub implements ScreenInput {
         private final KeyStroke[] inputs;
@@ -34,13 +34,13 @@ public class GameTerminalTest {
     }
 
     /**
-     * Subclasse de Menu que usa ScreenInput em vez de Screen real
+     * Menu subclass that uses ScreenInput instead of a real Screen
      */
     static class TestableMenu extends Menu {
         private final ScreenInput screenInput;
 
         TestableMenu(ScreenInput screenInput) {
-            super(null); // Screen real não é necessário
+            super(null); // a real Screen is not needed
             this.screenInput = screenInput;
         }
 
@@ -83,7 +83,7 @@ public class GameTerminalTest {
     }
 
     // =============================
-    // TESTES
+    // TESTS
     // =============================
 
     @Test

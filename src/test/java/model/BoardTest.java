@@ -71,7 +71,7 @@ public class BoardTest {
                 int y = avoidY + dy;
                 if (x >= 0 && x < 10 && y >= 0 && y < 10) {
                     assertFalse(board.getCasa(x, y) instanceof Mina,
-                            "Mina found at (" + x + "," + y + ") perto da primeira jogada");
+                            "Mine found at (" + x + "," + y + ") next to the first move");
                 }
             }
         }
@@ -140,7 +140,7 @@ public class BoardTest {
                 int y = 5 + dy;
                 if (x >= 0 && x < 10 && y >= 0 && y < 10) {
                     assertTrue(board.getCasa(x, y).isDig(),
-                            "Vizinho em (" + x + "," + y + ") deveria estar aberto");
+                            "Neighbour at (" + x + "," + y + ") should be open");
                 }
             }
         }
@@ -198,7 +198,7 @@ public class BoardTest {
                 int y = 5 + dy;
                 if (x >= 0 && x < 10 && y >= 0 && y < 10) {
                     assertFalse(board.getCasa(x, y).isDig(),
-                            "Vizinho não deveria estar aberto");
+                            "Neighbour should not be open");
                 }
             }
         }

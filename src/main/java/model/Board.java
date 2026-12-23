@@ -47,51 +47,6 @@ public class Board {
         }
     }
 
-//
-//    public void printBoard() {
-////Debug mode lol
-//        // Print column numbers
-//        System.out.print("   ");  // spacing before column numbers
-//        for (int x = 0; x < 10; x++) {
-//            System.out.print(" " + x + " ");
-//        }
-//        System.out.println();
-//
-//        for (int y = 0; y < 10; y++) {
-//
-//            // Print row number
-//            System.out.print(y + "  ");
-//
-//            for (int x = 0; x < 10; x++) {
-//
-//                if (board[x][y] instanceof Mina) {
-//                    System.out.print("[X]");
-//                    Mina c = (Mina) board[x][y];
-//                    if(c.isFlag() == true){
-//                        System.out.print("[F]");
-//                    }
-//                    else{
-//                        System.out.print("[A]");
-//                    }
-//                } else if (board[x][y] instanceof CasaNormal) {
-//                    CasaNormal c = (CasaNormal) board[x][y];
-//                    if (c.isFlag()) {
-//                        System.out.print("[F]");
-//                    } else if (c.isDig()) {
-//                        System.out.print("[" + c.getNumMinas() + "]");
-//                    } else {
-//                        System.out.print("[A]"); // hidden
-//                    }
-//                } else {
-//                    System.out.print("[?]");
-//                }
-//            }
-//
-//            System.out.println();
-//        }
-//    }
-
-
     public Casa getCasa(int x, int y) {
         return board[x][y];
 

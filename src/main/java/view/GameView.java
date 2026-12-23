@@ -20,27 +20,27 @@ public class GameView {
         screen.clear();
         TextGraphics tg = screen.newTextGraphics();
 
-        // Fundo azul
+        // Blue background
         tg.setBackgroundColor(TextColor.ANSI.BLUE);
         tg.fill(' ');
 
-        // Calcula posição central
+        // Centre the board on the screen
         int screenWidth = screen.getTerminalSize().getColumns();
         int screenHeight = screen.getTerminalSize().getRows();
 
-        int boardWidth = 10 + 10 * 4; // 4 chars de borda inicial + 10 casas * 4 chars cada
-        int boardHeight = 21;         // de 0 a 21 como no código atual
+        int boardWidth = 10 + 10 * 4; // 4 leading characters + 10 cells of 4 characters each
+        int boardHeight = 21;         // 21 rows, as in the original layout
 
         int startX = (screenWidth - boardWidth) / 2;
         int startY = (screenHeight - boardHeight) / 2;
 
-        // Header A–J
+        // Column header A to J
         tg.setForegroundColor(TextColor.ANSI.WHITE);
         tg.putString(startX, startY, " -+ A + B + C + D + E + F + G + H + I + J +");
 
         // Rows
         for (int y = 0; y < 10; y++) {
-            // Top border da linha
+            // Top border of the row
             tg.putString(startX, startY + 1 + y * 2, "  -+---+---+---+---+---+---+---+---+---+---+");
 
             StringBuilder line = new StringBuilder();
@@ -83,7 +83,6 @@ public class GameView {
         tg.putString(startX, startY + 21, " -+---+---+---+---+---+---+---+---+---+---+");
 
         // Extra info
-
         tg.putString(startX + 46, startY + 2, "Flags-" + flagsLeft + "/" + numMines);
         tg.putString(startX + 46, startY + 4, "f - drop flag");
         tg.putString(startX + 46, startY + 6, "d - dig ");
@@ -100,13 +99,13 @@ public class GameView {
 
         int y = height / 2;
 
-        // LIMPA A LINHA TODA
+        // Clear the whole line
         tg.putString(0, y, " ".repeat(width));
 
         String msg = win ? "You Won!" : "You Lost!";
         int x = (width - msg.length()) / 2;
 
-        // ESCREVE A MENSAGEM
+        // Write the message
         tg.putString(x, y, msg);
 
         screen.refresh();

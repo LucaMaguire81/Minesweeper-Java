@@ -17,7 +17,7 @@ public class GameControllerTest {
 
     @BeforeEach
     public void setUp() {
-        // Pass null for Screen—GameController shouldn't need it for logic testing
+        // Pass null for Screen, GameController should not need it for logic testing
         controller = new GameController(null, 15);
     }
 

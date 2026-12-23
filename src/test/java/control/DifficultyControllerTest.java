@@ -114,7 +114,7 @@ public class DifficultyControllerTest {
     }
 
     // =============================
-    // TESTES
+    // TESTS
     // =============================
 
     @Test

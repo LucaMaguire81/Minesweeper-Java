@@ -8,7 +8,6 @@ import com.googlecode.lanterna.screen.Screen;
 public class Menu {
 
     private final Screen screen;
-    private final String[] options = {"Play", "Difficulty", "Exit"};
 
     public Menu(Screen screen) {
         this.screen = screen;
@@ -23,11 +22,11 @@ public class Menu {
 
             screen.clear();
 
-            // fundo
+            // Background
             tg.setBackgroundColor(TextColor.ANSI.BLUE);
             tg.fill(' ');
 
-            // centrar a caixa
+            // Centre the box
             int boxWidth = 28;
             int boxHeight = 6;
 
@@ -40,7 +39,7 @@ public class Menu {
             int endX = startX + boxWidth;
             int endY = startY + boxHeight;
 
-            // titulo centrado em relação à caixa
+            // Title centred with respect to the box
             String title = "== MINESWEEPER ==";
             int titleX = startX + (boxWidth - title.length()) / 2;
             int titleY = startY - 2;
@@ -63,7 +62,7 @@ public class Menu {
             tg.putString(startX, endY, "+");
             tg.putString(endX, endY, "+");
 
-            // Centrar texto dentro da caixa
+            // Centre the text inside the box
             int optionX = startX + 4;
 
             tg.setForegroundColor(CursorPosition == 1 ? TextColor.ANSI.YELLOW : TextColor.ANSI.WHITE);
